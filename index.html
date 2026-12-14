@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>DemoGuard Mobile</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#26364d;--text:#eef4ff;--muted:#91a2bb;--green:#32d296;--red:#ff6b75;--blue:#6ea8ff;--amber:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:560px;margin:auto;padding:18px 15px 34px}
+header{display:flex;align-items:center;justify-content:space-between;margin:5px 0 18px}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3578ee,#27c99b);display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:19px;margin:0}.sub{font-size:12px;color:var(--muted)}
+.pill{border:1px solid #33516b;background:#14283a;color:#9fd9ff;border-radius:30px;padding:7px 10px;font-size:11px;font-weight:700}
+h2{font-size:14px;margin:20px 0 10px;color:#c9d7ea}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:11px}
+.hero{background:linear-gradient(135deg,#172b44,#142338);border-color:#294563}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.label{font-size:12px;color:var(--muted)}.value{font-size:25px;font-weight:750;letter-spacing:-.5px;margin-top:3px}
+.smallvalue{font-size:16px;font-weight:700}.muted{color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}
+.metric .value{font-size:19px}
+.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:6px}
+.notice{font-size:12px;color:#c3d0e1;background:#1b2b3e;padding:11px;border-radius:12px;margin-top:10px}
+.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0;padding-top:0}
+.tag{font-size:10px;font-weight:800;border-radius:7px;padding:4px 7px;background:#193b34;color:#7ce5bf}.tag.sell{background:#3b222b;color:#ff9ca4}.tag.wait{background:#3b3323;color:#ffd38a}
+button,input{font:inherit}button{background:#2867d8;color:white;border:0;border-radius:11px;padding:11px 13px;font-weight:700}
+input{width:100%;background:#0d1726;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;margin:7px 0}
+button.secondary{background:#24354c;color:#dce8f8}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:15px 5px}
+@media(min-width:480px){.wrap{padding-top:24px}.value{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">DG</div><div><h1>DemoGuard</h1><div class="sub">MT5 mobile dashboard</div></div></div>
+ <div class="pill">DEMO MODE</div>
+</header>
+
+<section class="card hero">
+ <div class="row"><div><div class="label">MT5 CONNECTION</div><div class="smallvalue" id="connection"><span class="statusdot"></span>Not connected</div></div><div class="pill">READ-ONLY</div></div>
+ <div class="notice">Preview dashboard · showing sample values. This page is not connected to your MT5 terminal yet.</div>
+</section>
+
+<h2>ACCOUNT OVERVIEW</h2>
+<div class="grid">
+ <div class="metric"><div class="label">Balance</div><div class="value" id="balance">$10,000.00</div></div>
+ <div class="metric"><div class="label">Equity</div><div class="value" id="equity">$10,000.00</div></div>
+ <div class="metric"><div class="label">Open P/L</div><div class="value green" id="pnl">$0.00</div></div>
+ <div class="metric"><div class="label">Open positions</div><div class="value" id="positions">0</div></div>
+</div>
+
+<h2>MARKET SIGNALS</h2>
+<section class="card">
+ <div class="item"><div class="row"><strong>Volatility 100 Index</strong><span class="tag wait">WAIT</span></div><div class="label">M5 entry · M30 trend · no confirmed setup</div></div>
+ <div class="item"><div class="row"><strong>EURUSD</strong><span class="tag">BUY WATCH</span></div><div class="label">Sample signal only · awaiting live MT5 feed</div></div>
+ <div class="item"><div class="row"><strong>GBPUSD</strong><span class="tag sell">SELL WATCH</span></div><div class="label">Sample signal only · awaiting live MT5 feed</div></div>
+</section>
+
+<h2>OPEN TRADES</h2>
+<section class="card" id="trades">
+ <div class="label">No live positions loaded.</div>
+ <div class="notice">Positions will appear here after a secure MT5 data connection is configured.</div>
+</section>
+
+<h2>NEWS & EVENT WATCH</h2>
+<section class="card">
+ <div class="row"><strong>Forex calendar</strong><span class="tag wait">FEED NOT CONNECTED</span></div>
+ <p class="label">High-impact event alerts will appear here when a supported calendar feed is connected. Synthetic indices do not follow ordinary economic-news releases.</p>
+</section>
+
+<h2>CONNECT YOUR MT5 BRIDGE</h2>
+<section class="card">
+ <div class="label">WebSocket endpoint supplied by your own secure bridge server</div>
+ <input id="endpoint" type="url" placeholder="wss://your-secure-server.example/ws" autocomplete="off">
+ <div class="row"><button id="connect">Connect feed</button><button class="secondary" id="demo">Preview sample</button></div>
+ <div class="notice" id="message">No endpoint configured. Never enter your MT5 password or broker login here.</div>
+</section>
+
+<footer>DemoGuard preview v0.1 · Not financial advice · No orders can be placed from this dashboard.</footer>
+</div>
+<script>
+let socket=null;
+const $=id=>document.getElementById(id);
+function setStatus(text,ok=false){$('connection').innerHTML='<span class="statusdot" style="background:'+(ok?'#32d296':'#ffc66d')+'"></span>'+text}
+$('connect').addEventListener('click',()=>{
+ const url=$('endpoint').value.trim();
+ if(!url.startsWith('wss://')){$('message').textContent='Please use a secure wss:// endpoint from your bridge provider.';return}
+ try{
+  if(socket)socket.close();
+  socket=new WebSocket(url);
+  socket.onopen=()=>{setStatus('Connected',true);$('message').textContent='Connected. Waiting for account and market updates.'};
+  socket.onmessage=e=>{
+   try{
+    const d=JSON.parse(e.data);
+    if(d.balance!==undefined)$('balance').textContent=Number(d.balance).toFixed(2);
+    if(d.equity!==undefined)$('equity').textContent=Number(d.equity).toFixed(2);
+    if(d.open_pl!==undefined)$('pnl').textContent=Number(d.open_pl).toFixed(2);
+    if(d.positions!==undefined)$('positions').textContent=String(d.positions);
+    if(d.status)$('message').textContent='Feed update: '+d.status;
+   }catch(_){$('message').textContent='Received a message that was not valid dashboard JSON.'}
+  };
+  socket.onerror=()=>{$('message').textContent='Connection error. Check the bridge URL and server.'};
+  socket.onclose=()=>setStatus('Disconnected');
+ }catch(err){$('message').textContent='Could not start connection.'}
+});
+$('demo').addEventListener('click',()=>{
+ if(socket){socket.close();socket=null}
+ setStatus('Preview mode');
+ $('balance').textContent='$10,000.00';$('equity').textContent='$10,000.00';
+ $('pnl').textContent='$0.00';$('positions').textContent='0';
+ $('message').textContent='Sample preview restored. No live account data is being shown.';
+});
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>

@@ -1,0 +1,25 @@
+{
+  "name": "DemoGuard MT5 Mobile Dashboard",
+  "short_name": "DemoGuard",
+  "description": "Mobile companion dashboard for monitoring an MT5 demo trading robot.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
